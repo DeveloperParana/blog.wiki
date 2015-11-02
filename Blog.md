@@ -1,12 +1,14 @@
 ## Como fazer um post ?
 
 O primeiro passo para fazer um post, é ter realizado o fork do projeto, e fazer o clone:
-```
+
+```sh
 $ git clone https://github.com/<seu-user>/blog.git
 ```
 
 Feito isso, mantenha sempre seu repositorio atualizado
-```
+
+```sh
 # Primeiro adicione o repositorio oficial, ao upstream
 $ git remote add upstream https://github.com/DeveloperParana/blog.git
 
@@ -17,16 +19,22 @@ $ git fetch upstream
 $ git merge upstream/master master
 ```
 
+Instale as dependencias do projeto
+
+```sh
+$ npm install
+```
+
 Crie um post, com o seguinte comando:
 
-```
+```sh
 # Evite utilizar caracteres especiais
 /initpost.sh -c Meu Primero Post
 ```
 
 E um arquivo será criado dentro da pasta `_posts` com o seguinte conteudo:
 
-```
+```sh
 ---
 layout: post
 title: Meu primeiro Post
@@ -37,7 +45,7 @@ tags:
 categories:
 twitter_text:
 username: devparana
-user_description: Grupo de desenvolvedores do estado d Paraná"
+user_description: Grupo de desenvolvedores do estado d Paraná
 email: contato@devparana.org
 photo: blog-author.jog
 ---
@@ -56,3 +64,18 @@ photo: blog-author.jog
 | user_description | Pequena descrição do autor do __post__ | -- |
 | email | Email do autor do __post__ | -- |
 | photo | Foto do autor do __post__ | _verifique se sua foto está na pasta_ `src/img/user/` no tamanho maximo de __200x200__. |
+
+Antes de enviar seu __Pull Request__, é necessário executar algumas tarefas, que automatizamos utilizando o __Gulp__, então no terminal:
+
+Se você tem o __Jekyll__ executando na sua máquina:
+```sh
+$ gulp
+```
+
+Caso você utilize o __Jekyll__ no __Docker__ ou __Vagrant__ é possivel executar o seguinte comando:
+
+```sh
+$ gulp without-jekyll
+```
+
+Com isso, você está pronto para enviar o seu __Pull Request__.
