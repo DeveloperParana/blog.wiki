@@ -1,18 +1,26 @@
 ## Como fazer um post ?
 
-O primeiro passo para fazer um post, é ter realizado o fork do projeto:
+O primeiro passo para fazer um post, é ter realizado o fork do projeto, e fazer o clone:
 ```
-// TODO
+$ git clone https://github.com/<seu-user>/blog.git
 ```
 
 Feito isso, mantenha sempre seu repositorio atualizado
 ```
-// TODO
+# Primeiro adicione o repositorio oficial, ao upstream
+$ git remote add upstream https://github.com/DeveloperParana/blog.git
+
+# Sincronize os repositorios
+$ git fetch upstream
+
+# Faça o merge/rebase com o seu fork
+$ git merge upstream/master master
 ```
 
 Crie um post, com o seguinte comando:
 
 ```
+# Evite utilizar caracteres especiais
 /initpost.sh -c Meu Primero Post
 ```
 
@@ -21,18 +29,30 @@ E um arquivo será criado dentro da pasta `_posts` com o seguinte conteudo:
 ```
 ---
 layout: post
-title: "Meu Primeiro Post"
-date: 2015-10-21 22:16:54
-image: '/assets/img/'
+title: Meu primeiro Post
+date: 0000-00-00 00:00:00
+image: '/assets/img/blog-image.png'
 description:
 tags:
-twitter_text:
 categories:
-username: Fulano de Tal
-user_description: Anon Developer at Lorem Ipsum Dolor
-email: anon@anon.com
-photo: blog-author.jpg
+twitter_text:
+username: devparana
+user_description: Grupo de desenvolvedores do estado d Paraná"
+email: contato@devparana.org
+photo: blog-author.jog
 ---
 ```
 
-_verifique se sua foto está na pasta_ `assets/img/user/` no tamanho maximo de __200x200__
+| Campo  | Descrição  | Observação |
+|---|---|---|
+| layout | __post__ por padrão do jekyll   | -- |
+| date | data do __post__ | é gerado automaticamente pelo `initpost.sh`. |
+| image | __imagem__ que vai aparecer nas redes sociais, correspondente ao seu __post__| A imagem deve ter o tamanho de __600x315__.  |
+| description | Pequena descrição do seu post | -- |
+| tags | As __tags__ correspondente ao seu __post__ | -- |
+| categories | A __categories__ só deve ser usado para criar series no blog | Caso inicie uma série, no titulo do post coloque #1 e sequencial  |
+| twitter_text | Mensagem que irá ser publicada no __twitter__. | -- |
+| username | Nome do autor do __post__ | -- |
+| user_description | Pequena descrição do autor do __post__ | -- |
+| email | Email do autor do __post__ | -- |
+| photo | Foto do autor do __post__ | _verifique se sua foto está na pasta_ `src/img/user/` no tamanho maximo de __200x200__. |
