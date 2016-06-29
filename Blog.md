@@ -1,25 +1,25 @@
-## Como fazer um post ?
+## Como fazer um post?
 
-O primeiro passo para fazer um post, é ter realizado o fork do projeto, e fazer o clone:
+O primeiro passo para fazer um post, é ter realizado o fork do projeto e fazer o clone:
 
 ```sh
 $ git clone https://github.com/<seu-user>/blog.git
 ```
 
-Feito isso, mantenha sempre seu repositorio atualizado
+Feito isso, mantenha sempre seu repositório atualizado usando os comandos:
 
 ```sh
-# Primeiro adicione o repositorio oficial, ao upstream
+# Primeiro adicione o repositório oficial, ao upstream
 $ git remote add upstream https://github.com/DeveloperParana/blog.git
 
-# Sincronize os repositorios
+# Sincronize os repositórios
 $ git fetch upstream
 
 # Faça o merge/rebase com o seu fork
 $ git merge upstream/master master
 ```
 
-Instale as dependencias do projeto
+Instale as dependências do projeto
 
 ```sh
 $ npm install
@@ -29,10 +29,10 @@ Crie um post, com o seguinte comando:
 
 ```sh
 # Evite utilizar caracteres especiais
-/initpost.sh -c Meu Primero Post
+./initpost.sh -c Meu Primeiro Post
 ```
 
-E um arquivo será criado dentro da pasta `_posts` com o seguinte conteudo:
+E um arquivo será criado dentro da pasta `_posts` com o seguinte conteúdo:
 
 ```sh
 ---
@@ -45,7 +45,7 @@ tags:
 categories:
 twitter_text:
 username: devparana
-user_description: Grupo de desenvolvedores do estado d Paraná
+user_description: Grupo de desenvolvedores do estado do Paraná
 email: contato@devparana.org
 photo: blog-author.jog
 ---
